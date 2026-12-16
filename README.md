@@ -33,7 +33,7 @@ Núcleo seguro de **AZONLINE** — monorepo con backend Bun y frontend React 19.
 
 ```bash
 cd backend
-bun install
+pnpm install
 cp .env.example .env          # y completá JWT_SECRET (openssl rand -hex 48)
 bun run db:migrate            # aplica las migraciones de Drizzle
 USERNAME=admin PASSWORD=tu-clave-segura bun run seed   # crea el primer usuario
@@ -44,19 +44,19 @@ bun run dev                   # http://127.0.0.1:3005
 
 ```bash
 cd frontend
-bun install
-bun run dev                   # Vite; proxy /api → backend en :3005
+pnpm install
+pnpm run dev                   # Vite; proxy /api → backend en :3005
 ```
 
 ### Build de producción
 
 ```bash
-cd frontend && bun run build  # genera dist/ (servido por nginx)
+cd frontend && pnpm run build  # genera dist/ (servido por nginx)
 ```
 
 ## Despliegue
 
-- Backend gestionado por **PM2** (`backend/ecosystem.config.cjs`), corre con el intérprete de Bun.
+- Desde la PC con vps-infra (`cli/vps-deploy core`, ver `DEPLOY.md`): el backend se sube como bundle (`backend/server.js`), sin código fuente, y corre con Bun bajo PM2 (ecosistema de vps-infra, usuario `core`).
 - **nginx** sirve el `dist/` del frontend y proxea `/api/` al backend Bun (sin rewrite — el prefijo `/api` es parte de las rutas del backend, lo que mantiene el type-safety de Eden).
 - HTTPS vía **Let's Encrypt / certbot**.
 

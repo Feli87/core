@@ -14,5 +14,6 @@ cli/vps-deploy core --out /tmp/core   # solo compila y muestra lo que subiría
 - El VPS no guarda el código fuente: corre `/srv/core/current` con el usuario `core`.
   Los secretos y datos viven en `/srv/core/shared` (`.env`, `data/core.db`).
 - Volver atrás: `ssh -p 5705 -i ~/.ssh/vps_deploy_ed25519 deploy@138.36.236.61 rollback core`.
-- Migraciones drizzle (`backend/drizzle`): `activate` las aplica antes de cambiar de release.
+- El backend viaja como bundle de `bun build` (`backend/server.js` y `backend/migrate.js`); las dependencias de producción las instala `activate` con pnpm.
+- Migraciones drizzle (`backend/drizzle`): `activate` corre `migrate.js` antes de cambiar de release.
 - SQLite en WAL: para copiar la base usar `VACUUM INTO`, nunca el `.db` solo.
