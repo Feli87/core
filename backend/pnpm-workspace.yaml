@@ -1,0 +1,10 @@
+# Política de dependencias (vps-infra, 2026-12-16)
+# - Ningún paquete ejecuta scripts de instalación salvo los de esta lista (revisarlos antes de sumarlos).
+# - strictDepBuilds: la instalación falla si aparece un paquete nuevo con scripts sin aprobar.
+# - minimumReleaseAge: no se resuelven versiones publicadas hace menos de 24 h (en minutos).
+onlyBuiltDependencies: []
+strictDepBuilds: true
+minimumReleaseAge: 1440
+# Con scripts de instalación que NO se ejecutan (revisado 2026-12-16): esbuild solo verifica su binario de plataforma (llega como dependencia opcional); viene de drizzle-kit, que es de desarrollo.
+ignoredBuiltDependencies:
+  - 'esbuild'
